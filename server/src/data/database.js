@@ -1,6 +1,7 @@
 import Database from 'better-sqlite3';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import bcrypt from 'bcryptjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dbPath = path.join(__dirname, 'database.sqlite');
@@ -10,6 +11,19 @@ const db = new Database(dbPath);
 
 // Enable foreign keys
 db.pragma('foreign_keys = ON');
+
+// Create users table
+db.exec(`
+  CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    email TEXT NOT NULL UNIQUE,
+    password TEXT NOT NULL,
+    firstName TEXT NOT NULL,
+    lastName TEXT NOT NULL,
+    role TEXT DEFAULT 'customer',
+    createdAt TEXT DEFAULT CURRENT_TIMESTAMP
+  )
+`);
 
 // Create categories table
 db.exec(`
@@ -146,6 +160,42 @@ if (existingProducts.count === 0) {
       prod.imageUrl,
       prod.sizes,
       prod.inventory
+    );
+  }
+}
+
+// Seed users data
+const seedUsers = [
+  {
+    email: 'admin@truereligion.com',
+    password: bcrypt.hashSync('admin123', 10),
+    firstName: 'Admin',
+    lastName: 'User',
+    role: 'admin'
+  },
+  {
+    email: 'customer@example.com',
+    password: bcrypt.hashSync('customer123', 10),
+    firstName: 'John',
+    lastName: 'Customer',
+    role: 'customer'
+  }
+];
+
+// Check if users already exist
+const existingUsers = db.prepare('SELECT COUNT(*) as count FROM users').get();
+if (existingUsers.count === 0) {
+  const insertUser = db.prepare(`
+    INSERT INTO users (email, password, firstName, lastName, role)
+    VALUES (?, ?, ?, ?, ?)
+  `);
+  for (const user of seedUsers) {
+    insertUser.run(
+      user.email,
+      user.password,
+      user.firstName,
+      user.lastName,
+      user.role
     );
   }
 }

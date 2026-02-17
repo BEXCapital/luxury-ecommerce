@@ -3,6 +3,8 @@ import Database from 'better-sqlite3';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import fs from 'fs';
+// Import database module to trigger table creation and seeding
+import '../src/data/database.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dbPath = path.join(__dirname, '../src/data/database.sqlite');
