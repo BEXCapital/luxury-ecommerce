@@ -1,0 +1,25 @@
+# Progress Log
+Run: e40528ef-eae4-4447-ac7c-398bd4d4aba5
+Task: Tạo một REST API đơn giản bằng Node.js Express
+Started: 2026-02-16 22:12 CST
+
+## Codebase Patterns
+- This project uses Node.js with Express and TypeScript
+- Tests use node:test, run with `node --test dist/setup.test.js`
+- Build output goes to dist/ folder
+- TypeScript target: ES2020, module: commonjs
+
+---
+
+## 2026-02-16 22:15 - US-001: Initialize Express project with TypeScript
+- Initialized npm project with package.json
+- Installed express, typescript, @types/express, @types/node dependencies
+- Installed ts-node as dev dependency
+- Created tsconfig.json with ES2020 target, commonjs module, dist output
+- Created .gitignore with node_modules/, dist/, *.log, .env
+- Created basic Express app in src/index.ts
+- Created tests in src/setup.test.ts verifying project setup
+- Added build, typecheck, and test scripts to package.json
+- All tests pass, build produces dist/ folder, typecheck passes
+- Commit: a36e0c7
+---

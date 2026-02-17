@@ -1,0 +1,12 @@
+# Progress Log
+Run: d7cd0a53-1c00-4d84-89cb-06678ab93eba
+Task: Test planner agent - create user profile spec
+Started: 2026-02-16 21:07 CST
+
+## Codebase Patterns
+- This project uses `node:sqlite` DatabaseSync, not async
+- Tests use node:test, run with `node --test "tests/*.test.ts"`
+- Migrations are in src/db.ts using db.exec() with CREATE TABLE statements
+- Tests import from dist/ folder after build (e.g., `../dist/db.js`)
+
+---

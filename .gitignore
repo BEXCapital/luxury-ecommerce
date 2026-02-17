@@ -1,0 +1,37 @@
+# Dependencies
+./*.js
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Keys/Certs
+*.key
+*.pem
+*.secret
+
+# Coverage
+coverage/
+.nyc_output/
+
+# Temp
+tmp/
+temp/
